@@ -1,0 +1,65 @@
+<section class="dsection pilot" id="finance-pilot" aria-labelledby="finance-pilot-heading">
+  <div class="wrap">
+    <div class="pilot__intro">
+      <h2 class="section-title" id="finance-pilot-heading">When does the pilot pay off?</h2>
+      <p>Compare manual invoice review with an AI-assisted workflow. These scenarios use fictional assumptions.</p>
+    </div>
+
+    <nav class="pilot__scenarios" aria-label="Pilot scenarios">
+      {% for key, scenario in pilot.scenarios.items %}
+        <a href="?scenario={{ key }}#finance-pilot"{% if pilot.scenario == key %} aria-current="true"{% endif %}>{{ scenario.label }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="pilot__grid">
+      <form class="pilot__form" action="{% url 'calculator' %}#finance-pilot" method="get" aria-labelledby="pilot-assumptions">
+        <h3 id="pilot-assumptions">Pilot assumptions</h3>
+        <div class="pilot__fields">
+          {% for field in pilot.form %}
+            <div class="pilot__field">{{ field.as_field_group }}</div>
+          {% endfor %}
+        </div>
+        <p class="pilot__hint">Credit recovered hours only when there is a plan to reuse them, such as reducing overtime or clearing a backlog.</p>
+        <button class="btn btn--ink" type="submit">Recalculate</button>
+      </form>
+
+      <div class="pilot__results" aria-labelledby="pilot-estimate">
+        <h3 id="pilot-estimate">Year-one estimate</h3>
+        {% with estimate=pilot.estimate %}
+          {% if estimate %}
+            <div class="pilot__lead">
+              <p class="pilot__net{% if estimate.net_value < 0 %} pilot__net--loss{% endif %}">{% if estimate.net_value < 0 %}−{% endif %}${{ estimate.net_value|floatformat:'-2g'|cut:'-' }}</p>
+              <p>Net value after setup and running costs</p>
+            </div>
+            <dl class="pilot__metrics">
+              <div><dt>Staff hours {% if estimate.adds_staff_time %}added{% else %}recovered{% endif %}</dt><dd>{{ estimate.staff_hours|floatformat:'-1g' }}</dd></div>
+              <div><dt>Payback</dt><dd>{% if estimate.payback_months is None %}No payback{% else %}{{ estimate.payback_months|floatformat:'-1g' }} months{% endif %}</dd></div>
+              <div><dt>Capacity needed to break even</dt><dd>{% if estimate.break_even_rate is None %}Unavailable{% else %}{{ estimate.break_even_rate|floatformat:'-1g' }}%{% endif %}</dd></div>
+            </dl>
+            <div class="pilot__chart">
+              <h4>Staff time per invoice</h4>
+              <div><span>Manual review</span><strong>{{ estimate.manual_minutes|floatformat:'-2' }} min</strong></div>
+              <div class="pilot__track" aria-hidden="true"><span style="width:{{ estimate.manual_width }}%"></span></div>
+              <div><span>Assisted, including escalations</span><strong>{{ estimate.assisted_minutes|floatformat:'-2' }} min</strong></div>
+              <div class="pilot__track pilot__track--assisted" aria-hidden="true"><span style="width:{{ estimate.assisted_width }}%"></span></div>
+            </div>
+            <dl class="pilot__ledger">
+              <div><dt>Estimated value of staff time</dt><dd>{% if estimate.gross_value < 0 %}−{% endif %}${{ estimate.gross_value|floatformat:'-2g'|cut:'-' }}</dd></div>
+              <div><dt>Setup cost</dt><dd>${{ estimate.setup_cost|floatformat:'0g' }}</dd></div>
+              <div><dt>Annual running cost</dt><dd>${{ estimate.run_cost|floatformat:'0g' }}</dd></div>
+            </dl>
+          {% else %}
+            <p role="alert">Check the highlighted assumptions and recalculate to see an estimate.</p>
+          {% endif %}
+        {% endwith %}
+      </div>
+    </div>
+
+    <details class="pilot__method">
+      <summary>How to read the estimate</summary>
+      <p>Assisted staff time equals initial review time plus the share of invoices escalated multiplied by the extra time each escalation takes. The difference from manual review is multiplied by 12 months of invoice volume.</p>
+      <p>Hours recovered are valued at the staff cost times the share that can be put to measurable use. Extra hours are charged at the full staff rate. Payback assumes an even monthly benefit and running cost. Year-one break-even is the share of recovered capacity that would cover setup and running costs. Above 100% means the pilot cannot break even in year one under those assumptions.</p>
+      <p>A real pilot would measure review time and sample the underlying invoice decisions to check for missed mismatches. Staff would retain payment approval.</p>
+    </details>
+  </div>
+</section>

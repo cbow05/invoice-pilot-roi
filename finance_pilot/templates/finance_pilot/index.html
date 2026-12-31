@@ -1,0 +1,29 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare the costs and benefits of an AI-assisted invoice review pilot. Test staff time, exception rates, and payback with fictional scenarios.">
+  <meta name="theme-color" content="#f3eee3">
+  <title>Finance AI Pilot · Invoice Review Calculator</title>
+  <link rel="stylesheet" href="{% static 'finance_pilot/site.css' %}">
+  <link rel="stylesheet" href="{% static 'finance_pilot/calculator.css' %}">
+</head>
+<body>
+  <a class="skip" href="#finance-pilot">Skip to calculator</a>
+  <header class="top">
+    <nav class="wrap top__links" aria-label="Project links">
+      <a class="brand" href="{% url 'calculator' %}">Finance AI Pilot</a>
+      <a href="https://colin-bowers-portfolio.vercel.app/projects/finance-ai-pilot/">Portfolio exhibit <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="wrap intro">
+      <h1>Finance AI Pilot</h1>
+      <p>Build the business case for AI-assisted invoice review. Compare the staff time you could recover with the cost of getting the pilot off the ground.</p>
+    </div>
+    {% include 'finance_pilot/calculator.html' %}
+  </main>
+</body>
+</html>

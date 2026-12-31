@@ -1,0 +1,96 @@
+.pilot {
+  --pilot-ink: #eaf0e9;
+  --pilot-muted: #b8cec3;
+  --pilot-line: #436556;
+}
+
+.pilot__intro { margin-bottom: 24px; }
+.pilot__intro .section-title { max-width: none; }
+.pilot__intro p { margin: 10px 0 0; color: var(--ink-2); }
+.pilot__scenarios { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.pilot__scenarios a {
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 5px 15px;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  color: var(--green-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pilot__scenarios a:hover { border-color: var(--green); }
+.pilot__scenarios [aria-current="true"] { background: var(--green); border-color: var(--green); color: white; }
+.pilot__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.pilot__form, .pilot__results { min-width: 0; padding: clamp(16px, 3vw, 35px); }
+.pilot__form { background: #fbf8f0; }
+.pilot__form h3, .pilot__results h3 { margin: 0 0 19px; font: 500 25px/1.2 var(--serif); }
+.pilot__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pilot__field label { display: block; font-size: 14px; font-weight: 600; line-height: 1.25; }
+.pilot__field input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 5px;
+  padding: 6px 9px;
+  border: 1px solid #8a9184;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--green-ink);
+  font: 400 16px/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.pilot__field input[aria-invalid="true"] { border-color: var(--danger); }
+.pilot__field .errorlist { color: var(--danger); font-size: 13px; line-height: 1.3; }
+.pilot__hint { margin: 17px 0; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+.pilot__results { background: var(--green-ink); color: var(--pilot-ink); }
+.pilot__lead { margin-bottom: 18px; }
+.pilot__net {
+  margin: 0;
+  color: var(--gold-soft);
+  font: 500 clamp(31px, 5.3vw, 66px)/1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
+}
+.pilot__net--loss { color: #ffbaa8; }
+.pilot__lead p:last-child { margin: 6px 0 0; color: var(--pilot-muted); font-size: 14px; }
+.pilot__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 13px 0;
+  border-block: 1px solid var(--pilot-line);
+}
+.pilot__metrics div { display: flex; flex-direction: column-reverse; justify-content: start; gap: 4px; }
+.pilot__metrics dd { margin: 0; font: 500 clamp(15px, 1.65vw, 20px)/1.2 var(--mono); overflow-wrap: anywhere; }
+.pilot__metrics dt { color: var(--pilot-muted); font-size: 13px; line-height: 1.25; }
+.pilot__chart { margin: 17px 0; font-size: 14px; }
+.pilot__chart h4 { margin: 0 0 7px; font-size: 15px; }
+.pilot__chart > div:not(.pilot__track), .pilot__ledger div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 12px; }
+.pilot__chart strong { text-align: right; white-space: nowrap; }
+.pilot__track { height: 6px; margin: 4px 0 8px; border-radius: 5px; background: var(--pilot-line); }
+.pilot__track span { display: block; height: 100%; border-radius: inherit; background: #b0ccbd; }
+.pilot__track--assisted span { background: var(--gold); }
+.pilot__ledger { margin: 0; padding-top: 9px; border-top: 1px solid var(--pilot-line); font-size: 14px; }
+.pilot__ledger dt { color: var(--pilot-muted); }
+.pilot__ledger dd { margin: 0; text-align: right; font: 400 14px/1.5 var(--mono); overflow-wrap: anywhere; }
+.pilot__method { margin-top: 16px; color: var(--ink-2); font-size: 15px; }
+.pilot__method summary { display: list-item; min-height: 44px; padding-block: 10px; color: var(--green-ink); cursor: pointer; font-weight: 600; }
+.pilot__method p { max-width: 75ch; margin-bottom: 10px; }
+
+@media (max-width: 760px) {
+  .pilot__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 370px) {
+  .pilot__fields { gap: 12px 8px; }
+  .pilot__ledger div { flex-wrap: wrap; }
+}
